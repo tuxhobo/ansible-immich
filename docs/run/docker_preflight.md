@@ -17,9 +17,9 @@ The result is that nfs mounts specified in /etc/fstab always fail causing a fail
 Changing allow-hotplug to 'auto', the interface is brought up during boot, which changes the timing enough for the mount to succeed. The key issue is when the mount is attempted—not a special incompatibility between Proxmox and NFS
 
 This recomendation from chat GPT has not been followed yet;
-```
+
 For a NIC that is always present in the VM, keeping auto is a reasonable fix. To make the NFS mount more resilient to boot timing, check the mount’s systemd unit and logs (systemctl status <mountpoint>.mount and journalctl -b), and consider adding x-systemd.automount to the NFS entry in /etc/fstab. That makes the share mount when something first accesses its mount point, rather than requiring the server to be reachable at the exact moment of boot. nofail can prevent an unavailable share from disrupting boot, but it does not by itself solve the timing issue.
-```
+
 Reference given: [linuxize.com](https://linuxize.com/post/how-to-mount-an-nfs-share-in-linux/)
 
 A little diagnostic from logs:
