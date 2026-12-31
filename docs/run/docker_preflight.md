@@ -12,7 +12,7 @@ iface ens18 inet dhcp
 ```
 This configuration presents a boot-ordering race. allow-hotplug brings the guest’s virtual NIC up in response to device detection; an NFS mount from /etc/fstab is attempted before the guest has a usable network connection or can reach the NFS server.
 
-The result is that nfs mounts specified in .etc.fstab always fail causing a failure of immich data base access and a web server hangup.
+The result is that nfs mounts specified in /etc/fstab always fail causing a failure of immich data base access and a web server hangup.
 
 Changing allow-hotplug to 'auto', the interface is brought up during boot, which changes the timing enough for the mount to succeed. The key issue is when the mount is attempted—not a special incompatibility between Proxmox and NFS
 
